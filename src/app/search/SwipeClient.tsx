@@ -1,0 +1,98 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import SwipeCard from "@/app/search/components/SwipeCards";
+import { RestaurantDetailDialog } from "./components/RestaurantDetailDialog";
+
+type Restaurant = {
+    place_id: string;
+    name: string;
+    photoUrl?: string;
+    price_level: number;
+    open_now: boolean | undefined;
+};
+
+export default function SwipeClient({
+    lat,
+    lng,
+}: {
+    lat?: string;
+    lng?: string;
+}) {
+    const [restaurants, setRestaurants] = useState<Restaurant[]>([]);
+    const [index, setIndex] = useState(0);
+
+    useEffect(() => {
+        console.log("lat:", lat, "lng:", lng);
+        if (!lat || !lng) return;
+
+        const fetchRestaurants = async () => {
+            try {
+                console.log("店取得API呼び出し");
+
+                const res = await fetch(
+                    `https://05dhw8qoqd.execute-api.ap-northeast-1.amazonaws.com/default/placesLambda?lat=${lat}&lng=${lng}`
+                );
+
+                const raw = await res.json();
+                const data = raw?.body ? JSON.parse(raw.body) : raw;
+
+                const formatted = data.map((r: any) => ({
+                    place_id: r.place_id,
+                    name: r.name,
+                    photoUrl: r.photos?.[0]
+                        ? `https://x7mjsbab5b.execute-api.ap-northeast-1.amazonaws.com/default/photoLambda?ref=${r.photos[0].photo_reference}`
+                        : undefined,
+                    rating: r.rating,
+                    price_level: r.price_level,
+                    open_now: r.opening_hours?.open_now ?? null,
+                }));
+
+                setRestaurants(formatted);
+            } catch (err) {
+                console.error("飲食店情報取得エラー: " + err);
+            }
+        };
+
+        fetchRestaurants();
+    }, [lat, lng]);
+
+    const handleSwipe = (dir: "left" | "right") => {
+        console.log("Swiped:", dir);
+        setIndex((prev) => prev + 1);
+    };
+
+    const [selectedRestaurant, setSelectedRestaurant] = useState<Restaurant | null>(null)
+
+    if (!restaurants.length) return <div>Loading...</div>;
+    if (index >= restaurants.length) return <div>No more restaurants</div>;
+
+    return (
+        <div>
+            <div className="flex justify-center items-center min-h-screen bg-gray-50 text-black relative px-4">
+                {restaurants
+                    .slice(index, index + 3)
+                    .reverse()
+                    .map((restaurant) => (
+                        <SwipeCard
+                            key={restaurant.place_id}
+                            restaurant={restaurant}
+                            onSwipe={handleSwipe}
+                            onOpen={() => setSelectedRestaurant(restaurant)}
+                        />
+                    ))}
+            </div>
+
+            {/* 詳細ダイアログ */}
+            <>
+                <RestaurantDetailDialog
+                    open={!!selectedRestaurant}
+                    onOpenChange={() => setSelectedRestaurant(null)}
+                    resutaurantName={selectedRestaurant?.name ?? ""}
+                    priceLevel={selectedRestaurant?.price_level}
+                    openNow={selectedRestaurant?.open_now}
+                />
+            </>
+        </div >
+    );
+}
