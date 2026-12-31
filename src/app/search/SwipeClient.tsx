@@ -8,7 +8,7 @@ import { USE_DAMMY_DATA, dammyRestaurants } from "./dammyData";
 export type Restaurant = {
     place_id: string;
     name: string;
-    photoUrl?: string;
+    photoUrls?: string[];
     price_level: number;
     open_now: boolean | undefined;
 };
@@ -23,7 +23,6 @@ export default function SwipeClient({
     const [restaurants, setRestaurants] = useState<Restaurant[]>(
         USE_DAMMY_DATA ? dammyRestaurants : []
     );
-    const [index, setIndex] = useState(0);
 
     useEffect(() => {
         if (USE_DAMMY_DATA) return;
@@ -45,9 +44,10 @@ export default function SwipeClient({
                 const formatted = data.map((r: any) => ({
                     place_id: r.place_id,
                     name: r.name,
-                    photoUrl: r.photos?.[0]
-                        ? `${process.env.NEXT_PUBLIC_API_BASE_URL}/photo?ref=${r.photos[0].photo_reference}`
-                        : undefined,
+                    photoUrls: r.photos?.map(
+                        (photo: { photo_reference: string }) =>
+                            `${process.env.NEXT_PUBLIC_API_BASE_URL}/photo?ref=${photo.photo_reference}`
+                    ),
                     rating: r.rating,
                     price_level: r.price_level,
                     open_now: r.opening_hours?.open_now ?? null,
@@ -62,42 +62,33 @@ export default function SwipeClient({
         fetchRestaurants();
     }, [lat, lng]);
 
-    const handleSwipe = (dir: "left" | "right") => {
-        console.log("Swiped:", dir);
-        setIndex((prev) => prev + 1);
-    };
-
     const [selectedRestaurant, setSelectedRestaurant] = useState<Restaurant | null>(null)
 
     if (!restaurants.length) return <div>Loading...</div>;
-    if (index >= restaurants.length) return <div>No more restaurants</div>;
 
     return (
         <div>
-            <div className="flex justify-center items-center min-h-screen text-content relative px-4">
+            <div className="flex justify-center items-center h-dvh text-content relative">
                 {restaurants
-                    .slice(index, index + 3)
+                    .slice(0, 3)
                     .reverse()
                     .map((restaurant) => (
                         <SwipeCard
                             key={restaurant.place_id}
                             restaurant={restaurant}
-                            onSwipe={handleSwipe}
                             onOpen={() => setSelectedRestaurant(restaurant)}
                         />
                     ))}
             </div>
 
             {/* 詳細ダイアログ */}
-            <>
-                <RestaurantDetailDialog
-                    open={!!selectedRestaurant}
-                    onOpenChange={() => setSelectedRestaurant(null)}
-                    resutaurantName={selectedRestaurant?.name ?? ""}
-                    priceLevel={selectedRestaurant?.price_level}
-                    openNow={selectedRestaurant?.open_now}
-                />
-            </>
+            <RestaurantDetailDialog
+                open={!!selectedRestaurant}
+                onOpenChange={() => setSelectedRestaurant(null)}
+                resutaurantName={selectedRestaurant?.name ?? ""}
+                priceLevel={selectedRestaurant?.price_level}
+                openNow={selectedRestaurant?.open_now}
+            />
         </div >
     );
 }

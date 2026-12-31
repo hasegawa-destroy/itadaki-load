@@ -1,112 +1,84 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 type Restaurant = {
     place_id: string;
     name: string;
-    photoUrl?: string;
+    photoUrls?: string[];
 };
 
 type Props = {
     restaurant: Restaurant;
-    onSwipe: (direction: "left" | "right") => void;
     onOpen: () => void;
 };
 
-export default function SwipeCard({ restaurant, onSwipe, onOpen }: Props) {
-    const [imageUrl, setImageUrl] = useState<string>();
-    const [isSwiping, setIsSwiping] = useState(false);
+export default function SwipeCard({ restaurant, onOpen }: Props) {
+    const { name, photoUrls = [] } = restaurant;
+    const [photoIndex, setPhotoIndex] = useState(0);
 
-    useEffect(() => {
-        if (!restaurant.photoUrl) return;
-
-
-        let objectUrl: string;
-
-        const fetchImage = async () => {
-            if (!restaurant.photoUrl) return;
-
-            console.log("photoUrl:", restaurant.photoUrl);
-
-            const res = await fetch(restaurant.photoUrl);
-            console.log("status:", res.status);
-
-            const blob = await res.blob();
-            objectUrl = URL.createObjectURL(blob);
-            setImageUrl(objectUrl);
-        };
-
-        fetchImage();
-
-        return () => {
-            if (objectUrl) URL.revokeObjectURL(objectUrl);
-        };
-    }, [restaurant.photoUrl]);
-
-    const cardRef = useRef<HTMLDivElement>(null);
-    const [dragX, setDragX] = useState(0);
-    const startX = useRef(0);
-
-    const handlePointerDown = (e: React.PointerEvent) => {
-        if ((e.target as HTMLElement).tagName === "BUTTON") return;
-
-        startX.current = e.clientX;
-        cardRef.current?.setPointerCapture(e.pointerId);
-    };
-
-    const handlePointerMove = (e: React.PointerEvent) => {
-        if (!cardRef.current?.hasPointerCapture(e.pointerId)) return;
-
-        setIsSwiping(true);
-        const delta = e.clientX - startX.current;
-        setDragX(delta);
-    };
-
-    const handlePointerUp = () => {
-        if (Math.abs(dragX) > 120) {
-            const dir = dragX > 0 ? "right" : "left";
-            onSwipe(dir);
-        }
-        setDragX(0);
-        setIsSwiping(false);
+    const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
+        const { scrollTop, clientHeight } = e.currentTarget;
+        setPhotoIndex(Math.round(scrollTop / clientHeight));
     };
 
     return (
-        <div
-            ref={cardRef}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            style={{
-                transform: `translateX(${dragX}px) rotate(${dragX * 0.05}deg)`,
-                transition: dragX === 0 ? "transform 0.2s ease" : "none",
-            }}
-            className="w-[40vw] md:w-[90vw] max-w-sm h-[30vh] md:h-[500px] bg-surface rounded-xl md:rounded-2xl shadow-xl absolute cursor-grab active:cursor-grabbing select-none"
-        >
-            {imageUrl && (
-                <img
-                    src={imageUrl}
-                    alt={restaurant.name}
-                    className="w-full h-3/4 object-cover rounded-t-2xl"
-                />
+        // スマホではほぼ全画面、PCでは中央に縦長のカードで表示する
+        <div className="absolute inset-2 md:inset-auto md:w-full md:max-w-sm md:h-[90dvh] md:max-h-[760px] bg-surface rounded-2xl shadow-xl overflow-hidden">
+            {/* 写真(縦スクロール)。横方向の操作は店舗の切り替え用に空けておく */}
+            {photoUrls.length > 0 ? (
+                <div
+                    role="region"
+                    aria-label={`${name}の写真`}
+                    tabIndex={0}
+                    onScroll={handleScroll}
+                    className="h-full overflow-y-auto overscroll-contain snap-y snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                >
+                    {/* 写真はすべてカードと同じ高さに揃える */}
+                    {photoUrls.map((photoUrl, i) => (
+                        <img
+                            key={photoUrl}
+                            src={photoUrl}
+                            alt={`${name}の写真 ${i + 1}/${photoUrls.length}`}
+                            loading="lazy"
+                            draggable={false}
+                            className="block w-full h-full object-cover snap-start snap-always"
+                        />
+                    ))}
+                </div>
+            ) : (
+                <div className="h-full flex items-center justify-center bg-surface-muted">
+                    写真がありません
+                </div>
             )}
-            <div className="p-4">
-                <h2 className="text-xs md:text-xl font-bold text-content">
-                    {restaurant.name}
-                </h2>
-            </div>
 
-            {/* 詳細表示ボタン */}
-            <button
-                onClick={(e) => {
-                    e.stopPropagation();
-                    if (!isSwiping) onOpen();
-                }}
-                className="mt-2 px-3 py-1 bg-accent text-on-accent rounded"
-            >
-                詳細を見る
-            </button>
+            {/* 写真の枚数と現在位置 */}
+            {photoUrls.length > 1 && (
+                <div
+                    aria-hidden
+                    className="absolute right-2 top-1/2 -translate-y-1/2 flex flex-col gap-2 p-1.5 rounded-full bg-scrim pointer-events-none"
+                >
+                    {photoUrls.map((photoUrl, i) => (
+                        <span
+                            key={photoUrl}
+                            className={`w-2 h-2 rounded-full bg-on-photo transition-opacity ${i === photoIndex ? "opacity-100" : "opacity-40"}`}
+                        />
+                    ))}
+                </div>
+            )}
+
+            {/* 店名・詳細ボタン。ボタン以外の部分では、下にある写真を操作できるようにする */}
+            <div className="absolute inset-x-0 bottom-0 px-4 pb-4 pt-20 bg-linear-to-t from-scrim from-60% to-transparent pointer-events-none">
+                <h2 className="text-xl md:text-2xl font-bold text-on-photo">
+                    {name}
+                </h2>
+                <button
+                    onClick={onOpen}
+                    className="mt-3 w-full py-3 bg-accent text-on-accent rounded-lg pointer-events-auto"
+                >
+                    詳細を見る
+                </button>
+            </div>
         </div>
     );
 }

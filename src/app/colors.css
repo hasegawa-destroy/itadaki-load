@@ -37,6 +37,9 @@
   --color-accent: #2b7fff;
   --color-on-accent: #eeeeee;
 
+  --color-on-photo: #ffffff;
+  --color-scrim: rgb(0 0 0 / 0.65);
+
   /* ダイアログ背面の暗幕 */
   --color-overlay: rgb(0 0 0 / 0.5);
 }
