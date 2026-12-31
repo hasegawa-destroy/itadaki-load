@@ -2,12 +2,18 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { USE_DAMMY_DATA } from "./search/dammyData";
 
 export default function Home() {
   const [location, setLocation] = useState("");
   const router = useRouter();
 
   const handleSearch = async () => {
+    if (USE_DAMMY_DATA) {
+      router.push("/search");
+      return;
+    }
+
     if (!location) {
       alert("場所を入力してください");
       return;

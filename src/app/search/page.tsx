@@ -5,8 +5,8 @@ import SwipeClient from "./SwipeClient";
 import { useSearchParams } from "next/navigation";
 
 function Content() {
+    // クエリパラメータから緯度経度を取得
     const searchParams = useSearchParams();
-
     const lat = searchParams.get("lat") ?? undefined;
     const lng = searchParams.get("lng") ?? undefined;
 

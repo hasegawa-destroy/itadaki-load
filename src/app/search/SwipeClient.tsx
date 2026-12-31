@@ -3,8 +3,9 @@
 import { useState, useEffect } from "react";
 import SwipeCard from "@/app/search/components/SwipeCards";
 import { RestaurantDetailDialog } from "./components/RestaurantDetailDialog";
+import { USE_DAMMY_DATA, dammyRestaurants } from "./dammyData";
 
-type Restaurant = {
+export type Restaurant = {
     place_id: string;
     name: string;
     photoUrl?: string;
@@ -19,10 +20,14 @@ export default function SwipeClient({
     lat?: string;
     lng?: string;
 }) {
-    const [restaurants, setRestaurants] = useState<Restaurant[]>([]);
+    const [restaurants, setRestaurants] = useState<Restaurant[]>(
+        USE_DAMMY_DATA ? dammyRestaurants : []
+    );
     const [index, setIndex] = useState(0);
 
     useEffect(() => {
+        if (USE_DAMMY_DATA) return;
+
         console.log("lat:", lat, "lng:", lng);
         if (!lat || !lng) return;
 
@@ -69,7 +74,7 @@ export default function SwipeClient({
 
     return (
         <div>
-            <div className="flex justify-center items-center min-h-screen bg-surface-muted text-content relative px-4">
+            <div className="flex justify-center items-center min-h-screen text-content relative px-4">
                 {restaurants
                     .slice(index, index + 3)
                     .reverse()
