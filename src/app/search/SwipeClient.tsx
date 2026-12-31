@@ -23,6 +23,7 @@ export default function SwipeClient({
     const [restaurants, setRestaurants] = useState<Restaurant[]>(
         USE_DAMMY_DATA ? dammyRestaurants : []
     );
+    const [index, setIndex] = useState(0);
 
     useEffect(() => {
         if (USE_DAMMY_DATA) return;
@@ -54,6 +55,7 @@ export default function SwipeClient({
                 }));
 
                 setRestaurants(formatted);
+                setIndex(0);
             } catch (err) {
                 console.error("飲食店情報取得エラー: " + err);
             }
@@ -65,18 +67,33 @@ export default function SwipeClient({
     const [selectedRestaurant, setSelectedRestaurant] = useState<Restaurant | null>(null)
 
     if (!restaurants.length) return <div>Loading...</div>;
+    if (index >= restaurants.length) {
+        return (
+            <div className="flex flex-col justify-center items-center gap-4 h-dvh">
+                <p>すべてのお店を表示しました</p>
+                <button
+                    onClick={() => setIndex(0)}
+                    className="px-6 py-3 bg-primary text-on-primary rounded-lg"
+                >
+                    もう一度見る
+                </button>
+            </div>
+        );
+    }
 
     return (
         <div>
-            <div className="flex justify-center items-center h-dvh text-content relative">
+            <div className="flex justify-center items-center h-dvh text-content relative overflow-hidden">
                 {restaurants
-                    .slice(0, 3)
+                    .slice(index, index + 3)
                     .reverse()
                     .map((restaurant) => (
                         <SwipeCard
                             key={restaurant.place_id}
                             restaurant={restaurant}
+                            isTop={restaurant === restaurants[index]}
                             onOpen={() => setSelectedRestaurant(restaurant)}
+                            onSwipe={() => setIndex((prev) => prev + 1)}
                         />
                     ))}
             </div>
