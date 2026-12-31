@@ -2,17 +2,10 @@
  * システム内で使用するカラーコードの定義
  */
 
-/* ページ全体の背景色・文字色(ダークモードで切り替わる) */
+/* ページ全体の背景色・文字色 */
 :root {
   --background: #eeeeee;
   --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 @theme inline {
