@@ -82,7 +82,7 @@ export default function SwipeCard({ restaurant, onSwipe, onOpen }: Props) {
                 transform: `translateX(${dragX}px) rotate(${dragX * 0.05}deg)`,
                 transition: dragX === 0 ? "transform 0.2s ease" : "none",
             }}
-            className="w-[40vw] md:w-[90vw] max-w-sm h-[30vh] md:h-[500px] bg-white rounded-xl md:rounded-2xl shadow-xl absolute cursor-grab active:cursor-grabbing select-none"
+            className="w-[40vw] md:w-[90vw] max-w-sm h-[30vh] md:h-[500px] bg-surface rounded-xl md:rounded-2xl shadow-xl absolute cursor-grab active:cursor-grabbing select-none"
         >
             {imageUrl && (
                 <img
@@ -92,7 +92,7 @@ export default function SwipeCard({ restaurant, onSwipe, onOpen }: Props) {
                 />
             )}
             <div className="p-4">
-                <h2 className="text-xs md:text-xl font-bold text-black">
+                <h2 className="text-xs md:text-xl font-bold text-content">
                     {restaurant.name}
                 </h2>
             </div>
@@ -103,7 +103,7 @@ export default function SwipeCard({ restaurant, onSwipe, onOpen }: Props) {
                     e.stopPropagation();
                     if (!isSwiping) onOpen();
                 }}
-                className="mt-2 px-3 py-1 bg-blue-500 text-white rounded"
+                className="mt-2 px-3 py-1 bg-accent text-on-accent rounded"
             >
                 詳細を見る
             </button>

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import IconRow from "./components/IconRow";
 
 export default function Home() {
   const [location, setLocation] = useState("");
@@ -26,33 +25,49 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center bg-white text-black px-4">
+    <main className="min-h-screen flex flex-col items-center justify-center text-content px-4">
 
       {/* タイトル */}
-      <div className="flex flex-col items-center">
-        <IconRow direction="left" />
-        <h1 className="text-4xl md:text-5xl font-bold my-6 tracking-widest text-center text-black">
+      <div className="flex flex-col items-center my-6">
+        <h1 className="text-4xl font-bold tracking-widest text-center text-content">
           イタダキロード
         </h1>
-        <IconRow direction="right" />
+        <p className="">
+          食べたいご飯とマッチング
+        </p>
       </div>
 
       {/* 検索UI */}
-      <div className="w-full max-w-md flex flex-col gap-4 mt-8 md:mt-12">
-        <input
-          type="text"
-          placeholder="場所を入力"
-          value={location}
-          onChange={(e) => setLocation(e.target.value)}
-          className="w-full border border-gray-300 rounded-lg px-4 py-3 text-base md:text-lg"
-        />
-
+      <div className="flex flex-col items-center w-full">
+        {/* 現在地から検索 */}
         <button
           onClick={handleSearch}
-          className="w-full bg-gray-900 text-white py-3 md:py-4 rounded-lg text-base md:text-lg"
+          className="w-full bg-primary text-on-primary py-3 md:py-4 rounded-lg text-base md:text-lg"
         >
-          検索
+          現在地から検索
         </button>
+
+        <div className="w-full flex flex-col items-center my-4">
+          <hr className="w-full" />
+          <p className="mt-2">もしくは</p>
+        </div>
+
+        {/* 場所を入力して検索 */}
+        <div className="flex w-full">
+          <input
+            type="text"
+            placeholder="場所を入力"
+            value={location}
+            onChange={(e) => setLocation(e.target.value)}
+            className="w-full flex-1 border border-line rounded-lg px-4 py-3"
+          />
+          <button
+            onClick={handleSearch}
+            className="bg-primary text-on-primary ml-2 px-6 py-3 md:py-4 rounded-lg"
+          >
+            検索
+          </button>
+        </div>
       </div>
 
     </main>

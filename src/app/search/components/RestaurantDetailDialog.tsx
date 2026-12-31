@@ -34,17 +34,17 @@ export const RestaurantDetailDialog = ({
         <Dialog.Root open={open} onOpenChange={onOpenChange}>
             <Dialog.Portal>
                 <Dialog.Overlay
-                    className="fixed inset-0 bg-black/50"
+                    className="fixed inset-0 bg-overlay"
                 />
                 <Dialog.Content
-                    className="fixed top-1/2 left-1/2 w-[90vw] max-w-md p-6 bg-white rounded-lg shadow-lg -translate-x-1/2 -translate-y-1/2"
+                    className="fixed top-1/2 left-1/2 w-[90vw] max-w-md p-6 bg-surface rounded-lg shadow-lg -translate-x-1/2 -translate-y-1/2"
                 >
                     <Dialog.Title className="text-xl font-bold mb-2">{"店名: " + resutaurantName}</Dialog.Title>
                     <Dialog.Description className="mb-4">{"開店: " + openNowText}</Dialog.Description>
                     <Dialog.Description className="mb-4">{"料金レベル: " + priceStars(priceLevel)}</Dialog.Description>
 
                     <Dialog.Close
-                        className="px-4 py-2 bg-blue-500 text-white rounded"
+                        className="px-4 py-2 bg-accent text-on-accent rounded"
                     >
                         閉じる
                     </Dialog.Close>

@@ -69,7 +69,7 @@ export default function SwipeClient({
 
     return (
         <div>
-            <div className="flex justify-center items-center min-h-screen bg-gray-50 text-black relative px-4">
+            <div className="flex justify-center items-center min-h-screen bg-surface-muted text-content relative px-4">
                 {restaurants
                     .slice(index, index + 3)
                     .reverse()
