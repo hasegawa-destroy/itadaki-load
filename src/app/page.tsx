@@ -14,7 +14,7 @@ export default function Home() {
       return;
     }
 
-    const res = await fetch(`https://7n3j0d1566.execute-api.ap-northeast-1.amazonaws.com/default/geocodeLambda?location=${encodeURIComponent(location)}`);
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/geocode?location=${encodeURIComponent(location)}`);
     const data = await res.json();
 
     if (!res.ok) {

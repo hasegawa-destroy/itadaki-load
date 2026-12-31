@@ -31,7 +31,7 @@ export default function SwipeClient({
                 console.log("店取得API呼び出し");
 
                 const res = await fetch(
-                    `https://05dhw8qoqd.execute-api.ap-northeast-1.amazonaws.com/default/placesLambda?lat=${lat}&lng=${lng}`
+                    `${process.env.NEXT_PUBLIC_API_BASE_URL}/places?lat=${lat}&lng=${lng}`
                 );
 
                 const raw = await res.json();
@@ -41,7 +41,7 @@ export default function SwipeClient({
                     place_id: r.place_id,
                     name: r.name,
                     photoUrl: r.photos?.[0]
-                        ? `https://x7mjsbab5b.execute-api.ap-northeast-1.amazonaws.com/default/photoLambda?ref=${r.photos[0].photo_reference}`
+                        ? `${process.env.NEXT_PUBLIC_API_BASE_URL}/photo?ref=${r.photos[0].photo_reference}`
                         : undefined,
                     rating: r.rating,
                     price_level: r.price_level,
