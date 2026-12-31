@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import SwipeCard from "@/app/search/components/SwipeCards";
 import { USE_DAMMY_DATA, dammyRestaurants } from "./dammyData";
 import type { Restaurant } from "./types";
+import Loading from "./components/Loading";
 
 export default function SwipeClient({
     lat,
@@ -56,24 +57,23 @@ export default function SwipeClient({
         fetchRestaurants();
     }, [lat, lng]);
 
-    if (!restaurants.length) return <div>Loading...</div>;
+    if (!restaurants.length) return <Loading />;
     if (index >= restaurants.length) {
         return (
-            <div className="flex flex-col justify-center items-center gap-4 h-dvh">
-                <p>すべてのお店を表示しました</p>
-                <button
-                    onClick={() => setIndex(0)}
-                    className="px-6 py-3 bg-primary text-on-primary rounded-lg"
-                >
-                    もう一度見る
-                </button>
+            <div className="h-dvh flex items-center justify-center px-6">
+                <div className="panel w-full max-w-sm p-6 text-center">
+                    <p className="font-bold">すべてのお店を表示しました</p>
+                    <button onClick={() => setIndex(0)} className="btn btn-main mt-5 w-full">
+                        もう一度見る
+                    </button>
+                </div>
             </div>
         );
     }
 
     return (
         <div>
-            <div className="flex justify-center items-center h-dvh text-content relative overflow-hidden">
+            <div className="flex justify-center items-center h-dvh relative overflow-hidden">
                 {restaurants
                     .slice(index, index + 3)
                     .reverse()

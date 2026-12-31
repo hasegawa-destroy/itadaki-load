@@ -1,6 +1,7 @@
 'use client'
 
 import * as Dialog from '@radix-ui/react-dialog'
+import { IconClock, IconCurrencyYen } from '@tabler/icons-react'
 
 type Props = {
     open: boolean
@@ -25,11 +26,6 @@ export const RestaurantDetailDialog = ({
                 ? "営業時間外"
                 : "不明";
 
-    const priceStars = (priceLevel?: number) => {
-        if (priceLevel == null) return "不明";
-        return "★".repeat(priceLevel) + "☆".repeat(4 - priceLevel);
-    };
-
     return (
         <Dialog.Root open={open} onOpenChange={onOpenChange}>
             <Dialog.Portal>
@@ -37,17 +33,43 @@ export const RestaurantDetailDialog = ({
                     className="fixed inset-0 bg-overlay"
                 />
                 <Dialog.Content
-                    className="fixed top-1/2 left-1/2 w-[90vw] max-w-md p-6 bg-surface rounded-lg shadow-lg -translate-x-1/2 -translate-y-1/2"
+                    className="panel fixed top-1/2 left-1/2 w-[calc(100%-3rem)] max-w-sm max-h-[90dvh] overflow-y-auto -translate-x-1/2 -translate-y-1/2"
                 >
-                    <Dialog.Title className="text-xl font-bold mb-2">{"店名: " + resutaurantName}</Dialog.Title>
-                    <Dialog.Description className="mb-4">{"開店: " + openNowText}</Dialog.Description>
-                    <Dialog.Description className="mb-4">{"料金レベル: " + priceStars(priceLevel)}</Dialog.Description>
+                    <Dialog.Title className="bg-primary text-on-primary px-6 py-5 text-xl font-bold leading-snug">{resutaurantName}</Dialog.Title>
+                    <Dialog.Description asChild>
+                        <dl className="px-6 py-2 divide-y divide-line [&>div]:flex [&>div]:items-center [&>div]:justify-between [&>div]:py-4">
+                            <div>
+                                <dt className="flex items-center gap-2 text-muted">
+                                    <IconClock aria-hidden size={20} />
+                                    営業状況
+                                </dt>
+                                <dd className="font-bold">{openNowText}</dd>
+                            </div>
+                            <div>
+                                <dt className="flex items-center gap-2 text-muted">
+                                    <IconCurrencyYen aria-hidden size={20} />
+                                    料金レベル
+                                </dt>
+                                <dd className="font-bold">
+                                    {priceLevel == null ? "不明" : (
+                                        <>
+                                            <span className="sr-only">{`4段階中${priceLevel}`}</span>
+                                            <span aria-hidden className="text-lg tracking-wider">
+                                                {"¥".repeat(priceLevel)}
+                                                <span className="opacity-25">{"¥".repeat(4 - priceLevel)}</span>
+                                            </span>
+                                        </>
+                                    )}
+                                </dd>
+                            </div>
+                        </dl>
+                    </Dialog.Description>
 
-                    <Dialog.Close
-                        className="px-4 py-2 bg-accent text-on-accent rounded"
-                    >
-                        閉じる
-                    </Dialog.Close>
+                    <div className="px-6 pb-6">
+                        <Dialog.Close className="btn btn-sub w-full">
+                            閉じる
+                        </Dialog.Close>
+                    </div>
                 </Dialog.Content>
             </Dialog.Portal>
         </Dialog.Root>

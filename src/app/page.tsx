@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { IconBowlChopsticks, IconCurrentLocation } from "@tabler/icons-react";
 import { USE_DAMMY_DATA } from "./search/dammyData";
 
 export default function Home() {
@@ -31,51 +32,54 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center text-content px-4">
+    <main className="h-dvh overflow-y-auto flex px-6 py-8">
+      <div className="m-auto w-full max-w-sm">
 
-      {/* タイトル */}
-      <div className="flex flex-col items-center my-6">
-        <h1 className="text-4xl font-bold tracking-widest text-center text-content">
-          イタダキロード
-        </h1>
-        <p className="">
-          食べたいご飯とマッチング
-        </p>
-      </div>
-
-      {/* 検索UI */}
-      <div className="flex flex-col items-center w-full">
-        {/* 現在地から検索 */}
-        <button
-          onClick={handleSearch}
-          className="w-full bg-primary text-on-primary py-3 md:py-4 rounded-lg text-base md:text-lg"
-        >
-          現在地から検索
-        </button>
-
-        <div className="w-full flex flex-col items-center my-4">
-          <hr className="w-full" />
-          <p className="mt-2">もしくは</p>
+        {/* タイトル */}
+        <div className="text-center">
+          <IconBowlChopsticks aria-hidden size={64} stroke={1.25} className="mx-auto text-accent" />
+          <h1 className="mt-4 text-[clamp(1.75rem,9vw,2.25rem)] leading-tight font-bold tracking-wider">
+            イタダキロード
+          </h1>
+          <p className="mt-2 text-foreground/80">
+            食べたいご飯とマッチング
+          </p>
         </div>
 
-        {/* 場所を入力して検索 */}
-        <div className="flex w-full">
-          <input
-            type="text"
-            placeholder="場所を入力"
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
-            className="w-full flex-1 border border-line rounded-lg px-4 py-3"
-          />
+        {/* 検索UI */}
+        <div className="panel mt-10 p-5">
+          {/* 現在地から検索 */}
           <button
             onClick={handleSearch}
-            className="bg-primary text-on-primary ml-2 px-6 py-3 md:py-4 rounded-lg"
+            className="btn btn-main w-full"
           >
-            検索
+            <IconCurrentLocation aria-hidden size={20} />
+            現在地から検索
           </button>
-        </div>
-      </div>
 
+          <div className="my-4 flex items-center gap-3 text-sm text-muted">
+            <hr className="flex-1 border-line" />
+            もしくは
+            <hr className="flex-1 border-line" />
+          </div>
+
+          {/* 場所を入力して検索 */}
+          <div className="flex gap-2">
+            <input
+              type="text"
+              aria-label="場所"
+              placeholder="場所を入力"
+              value={location}
+              onChange={(e) => setLocation(e.target.value)}
+              className="min-w-0 flex-1 border border-line placeholder:text-muted rounded-xl px-4 py-3"
+            />
+            <button onClick={handleSearch} className="btn btn-sub shrink-0">
+              検索
+            </button>
+          </div>
+        </div>
+
+      </div>
     </main>
   );
 }

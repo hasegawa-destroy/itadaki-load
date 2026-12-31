@@ -1,38 +1,30 @@
 /*
  * システム内で使用するカラーコードの定義
  */
-
-/* ページ全体の背景色・文字色 */
-:root {
-  --background: #eeeeee;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-}
-
 @theme {
-  /* 面 */
-  --color-surface: #f0f0f0;
-  --color-surface-muted: #f9fafb;
+  /* 画面の背景・文字 */
+  --color-background: #31483c;
+  --color-foreground: #ffffff;
 
-  /* 文字 */
-  --color-content: #333333;
+  /* 背景の上に置くアイコン */
+  --color-accent: #dcb872;
 
-  /* 枠線 */
-  --color-line: #d1d5dc;
+  /* 白い枠(検索・店名・詳細ダイアログ)と、その上の文字 */
+  --color-surface: #ffffff;
+  --color-on-surface: #2c302d;
+  --color-muted: #636963;
 
-  --color-primary: #101828;
-  --color-on-primary: #eeeeee;
+  /* 枠線・補助的な点 */
+  --color-line: #d5d8d3;
 
-  --color-accent: #2b7fff;
-  --color-on-accent: #eeeeee;
+  /* メインボタン */
+  --color-primary: #3f5b4b;
+  --color-on-primary: #ffffff;
 
-  --color-on-photo: #ffffff;
-  --color-scrim: rgb(0 0 0 / 0.65);
+  /* サブボタン */
+  --color-secondary: #e2e7e2;
+  --color-on-secondary: #2f4739;
 
   /* ダイアログ背面の暗幕 */
-  --color-overlay: rgb(0 0 0 / 0.5);
+  --color-overlay: rgb(0 0 0 / 0.45);
 }

@@ -2,6 +2,7 @@
 
 import { Suspense } from "react";
 import SwipeClient from "./SwipeClient";
+import Loading from "./components/Loading";
 import { useSearchParams } from "next/navigation";
 
 function Content() {
@@ -15,7 +16,7 @@ function Content() {
 
 export default function Page() {
     return (
-        <Suspense fallback={<div>Loading...</div>}>
+        <Suspense fallback={<Loading />}>
             <Content />
         </Suspense>
     );

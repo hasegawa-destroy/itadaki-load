@@ -2,55 +2,48 @@
 @import "./colors.css";
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-zen), sans-serif;
 }
 
-@keyframes scroll-left {
-  from {
-    transform: translateX(0);
+/* パネル */
+@utility panel {
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  border-radius: 1rem;
+}
+
+/* ボタン */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:active {
+    opacity: 0.8;
   }
-
-  to {
-    transform: translateX(-50%);
-  }
 }
 
-@keyframes scroll-right {
-  from {
-    transform: translateX(-50%);
-  }
-
-  to {
-    transform: translateX(0);
-  }
+@utility btn-main {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
-.animate-scroll-left {
-  animation: scroll-left 20s linear infinite;
+@utility btn-sub {
+  background: var(--color-secondary);
+  color: var(--color-on-secondary);
 }
 
-.animate-scroll-right {
-  animation: scroll-right 20s linear infinite;
-}
-
-.fade-mask {
-  -webkit-mask-image: linear-gradient(to right,
-      transparent 0%,
-      black 20%,
-      black 80%,
-      transparent 100%);
-  mask-image: linear-gradient(to right,
-      transparent 0%,
-      black 20%,
-      black 80%,
-      transparent 100%);
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
   overflow: hidden;
-  max-width: 100%;
 }

@@ -120,7 +120,7 @@ export default function SwipeCard({ restaurant, isTop, onSwipe }: Props) {
                         ))}
                     </div>
                 ) : (
-                    <div className="h-full flex items-center justify-center bg-surface-muted">
+                    <div className="h-full flex items-center justify-center pb-36 bg-secondary text-on-secondary">
                         写真がありません
                     </div>
                 )}
@@ -129,25 +129,25 @@ export default function SwipeCard({ restaurant, isTop, onSwipe }: Props) {
                 {photoUrls.length > 1 && (
                     <div
                         aria-hidden
-                        className="absolute right-2 top-1/2 -translate-y-1/2 flex flex-col gap-2 p-1.5 rounded-full bg-scrim pointer-events-none"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 flex flex-col gap-1.5 p-1.5 rounded-full bg-surface pointer-events-none"
                     >
                         {photoUrls.map((photoUrl, i) => (
                             <span
                                 key={photoUrl}
-                                className={`w-2 h-2 rounded-full bg-on-photo transition-opacity ${i === photoIndex ? "opacity-100" : "opacity-40"}`}
+                                className={`w-1.5 rounded-full transition-all ${i === photoIndex ? "h-4 bg-primary" : "h-1.5 bg-line"}`}
                             />
                         ))}
                     </div>
                 )}
 
                 {/* 店名・詳細ボタン */}
-                <div className="absolute inset-x-0 bottom-0 px-4 pb-4 pt-20 bg-linear-to-t from-scrim from-60% to-transparent pointer-events-none">
-                    <h2 className="text-xl md:text-2xl font-bold text-on-photo">
+                <div className="panel absolute inset-x-3 bottom-3 p-4 pointer-events-none">
+                    <h2 className="text-lg font-bold leading-snug">
                         {name}
                     </h2>
                     <button
                         onClick={() => setIsDetailOpen(true)}
-                        className="mt-3 w-full py-3 bg-accent text-on-accent rounded-lg pointer-events-auto"
+                        className="btn btn-main mt-3 w-full pointer-events-auto"
                     >
                         詳細を見る
                     </button>
