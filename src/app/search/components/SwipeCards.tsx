@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
+import type { Restaurant } from "../types";
+import { RestaurantDetailDialog } from "./RestaurantDetailDialog";
 
 // 横スワイプと判定する移動量
 const SWIPE_START_PX = 10;
@@ -13,24 +15,18 @@ const FLICK_MIN_SPEED = 0.25;
 // カードが画面外へ出る時間
 const EXIT_MS = 200;
 
-type Restaurant = {
-    place_id: string;
-    name: string;
-    photoUrls?: string[];
-};
-
 type Props = {
     restaurant: Restaurant;
     isTop: boolean;
-    onOpen: () => void;
     onSwipe: () => void;
 };
 
-export default function SwipeCard({ restaurant, isTop, onOpen, onSwipe }: Props) {
+export default function SwipeCard({ restaurant, isTop, onSwipe }: Props) {
     const { name, photoUrls = [] } = restaurant;
     const [photoIndex, setPhotoIndex] = useState(0);
     const [offsetX, setOffsetX] = useState(0);
     const [isDragging, setIsDragging] = useState(false);
+    const [isDetailOpen, setIsDetailOpen] = useState(false);
     const start = useRef<{ x: number; y: number; time: number } | null>(null);
     const isExiting = useRef(false);
 
@@ -89,72 +85,83 @@ export default function SwipeCard({ restaurant, isTop, onOpen, onSwipe }: Props)
     };
 
     return (
-        <div
-            inert={!isTop}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerCancel}
-            style={{
-                transform: `translateX(${offsetX}px) rotate(${offsetX * 0.03}deg)`,
-                transition: isDragging ? "none" : `transform ${EXIT_MS}ms ease-out`,
-            }}
-            className="absolute inset-2 md:inset-auto md:w-full md:max-w-sm md:h-[90dvh] md:max-h-[760px] bg-surface rounded-2xl shadow-xl overflow-hidden select-none touch-pan-y"
-        >
-            {/* 写真(縦スクロール) */}
-            {photoUrls.length > 0 ? (
-                <div
-                    role="region"
-                    aria-label={`${name}の写真`}
-                    tabIndex={0}
-                    onScroll={handleScroll}
-                    className="h-full overflow-y-auto overscroll-contain touch-pan-y snap-y snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-                >
-                    {/* 写真は同じ高さに揃える */}
-                    {photoUrls.map((photoUrl, i) => (
-                        <img
-                            key={photoUrl}
-                            src={photoUrl}
-                            alt={`${name}の写真 ${i + 1}/${photoUrls.length}`}
-                            loading="lazy"
-                            draggable={false}
-                            className="block w-full h-full object-cover snap-start snap-always"
-                        />
-                    ))}
-                </div>
-            ) : (
-                <div className="h-full flex items-center justify-center bg-surface-muted">
-                    写真がありません
-                </div>
-            )}
+        <>
+            <div
+                inert={!isTop}
+                onPointerDown={handlePointerDown}
+                onPointerMove={handlePointerMove}
+                onPointerUp={handlePointerUp}
+                onPointerCancel={handlePointerCancel}
+                style={{
+                    transform: `translateX(${offsetX}px) rotate(${offsetX * 0.03}deg)`,
+                    transition: isDragging ? "none" : `transform ${EXIT_MS}ms ease-out`,
+                }}
+                className="absolute inset-2 md:inset-auto md:w-full md:max-w-sm md:h-[90dvh] md:max-h-[760px] bg-surface rounded-2xl shadow-xl overflow-hidden select-none touch-pan-y"
+            >
+                {/* 写真(縦スクロール) */}
+                {photoUrls.length > 0 ? (
+                    <div
+                        role="region"
+                        aria-label={`${name}の写真`}
+                        tabIndex={0}
+                        onScroll={handleScroll}
+                        className="h-full overflow-y-auto overscroll-contain touch-pan-y snap-y snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                    >
+                        {/* 写真は同じ高さに揃える */}
+                        {photoUrls.map((photoUrl, i) => (
+                            <img
+                                key={photoUrl}
+                                src={photoUrl}
+                                alt={`${name}の写真 ${i + 1}/${photoUrls.length}`}
+                                loading="lazy"
+                                draggable={false}
+                                className="block w-full h-full object-cover snap-start snap-always"
+                            />
+                        ))}
+                    </div>
+                ) : (
+                    <div className="h-full flex items-center justify-center bg-surface-muted">
+                        写真がありません
+                    </div>
+                )}
 
-            {/* 写真の枚数と現在位置 */}
-            {photoUrls.length > 1 && (
-                <div
-                    aria-hidden
-                    className="absolute right-2 top-1/2 -translate-y-1/2 flex flex-col gap-2 p-1.5 rounded-full bg-scrim pointer-events-none"
-                >
-                    {photoUrls.map((photoUrl, i) => (
-                        <span
-                            key={photoUrl}
-                            className={`w-2 h-2 rounded-full bg-on-photo transition-opacity ${i === photoIndex ? "opacity-100" : "opacity-40"}`}
-                        />
-                    ))}
-                </div>
-            )}
+                {/* 写真の枚数と現在位置 */}
+                {photoUrls.length > 1 && (
+                    <div
+                        aria-hidden
+                        className="absolute right-2 top-1/2 -translate-y-1/2 flex flex-col gap-2 p-1.5 rounded-full bg-scrim pointer-events-none"
+                    >
+                        {photoUrls.map((photoUrl, i) => (
+                            <span
+                                key={photoUrl}
+                                className={`w-2 h-2 rounded-full bg-on-photo transition-opacity ${i === photoIndex ? "opacity-100" : "opacity-40"}`}
+                            />
+                        ))}
+                    </div>
+                )}
 
-            {/* 店名・詳細ボタン */}
-            <div className="absolute inset-x-0 bottom-0 px-4 pb-4 pt-20 bg-linear-to-t from-scrim from-60% to-transparent pointer-events-none">
-                <h2 className="text-xl md:text-2xl font-bold text-on-photo">
-                    {name}
-                </h2>
-                <button
-                    onClick={onOpen}
-                    className="mt-3 w-full py-3 bg-accent text-on-accent rounded-lg pointer-events-auto"
-                >
-                    詳細を見る
-                </button>
+                {/* 店名・詳細ボタン */}
+                <div className="absolute inset-x-0 bottom-0 px-4 pb-4 pt-20 bg-linear-to-t from-scrim from-60% to-transparent pointer-events-none">
+                    <h2 className="text-xl md:text-2xl font-bold text-on-photo">
+                        {name}
+                    </h2>
+                    <button
+                        onClick={() => setIsDetailOpen(true)}
+                        className="mt-3 w-full py-3 bg-accent text-on-accent rounded-lg pointer-events-auto"
+                    >
+                        詳細を見る
+                    </button>
+                </div>
             </div>
-        </div>
+
+            {/* 詳細ダイアログ */}
+            <RestaurantDetailDialog
+                open={isDetailOpen}
+                onOpenChange={setIsDetailOpen}
+                resutaurantName={name}
+                priceLevel={restaurant.price_level}
+                openNow={restaurant.open_now}
+            />
+        </>
     );
 }

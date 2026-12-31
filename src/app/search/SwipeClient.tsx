@@ -2,16 +2,8 @@
 
 import { useState, useEffect } from "react";
 import SwipeCard from "@/app/search/components/SwipeCards";
-import { RestaurantDetailDialog } from "./components/RestaurantDetailDialog";
 import { USE_DAMMY_DATA, dammyRestaurants } from "./dammyData";
-
-export type Restaurant = {
-    place_id: string;
-    name: string;
-    photoUrls?: string[];
-    price_level: number;
-    open_now: boolean | undefined;
-};
+import type { Restaurant } from "./types";
 
 export default function SwipeClient({
     lat,
@@ -64,8 +56,6 @@ export default function SwipeClient({
         fetchRestaurants();
     }, [lat, lng]);
 
-    const [selectedRestaurant, setSelectedRestaurant] = useState<Restaurant | null>(null)
-
     if (!restaurants.length) return <div>Loading...</div>;
     if (index >= restaurants.length) {
         return (
@@ -92,20 +82,10 @@ export default function SwipeClient({
                             key={restaurant.place_id}
                             restaurant={restaurant}
                             isTop={restaurant === restaurants[index]}
-                            onOpen={() => setSelectedRestaurant(restaurant)}
                             onSwipe={() => setIndex((prev) => prev + 1)}
                         />
                     ))}
             </div>
-
-            {/* 詳細ダイアログ */}
-            <RestaurantDetailDialog
-                open={!!selectedRestaurant}
-                onOpenChange={() => setSelectedRestaurant(null)}
-                resutaurantName={selectedRestaurant?.name ?? ""}
-                priceLevel={selectedRestaurant?.price_level}
-                openNow={selectedRestaurant?.open_now}
-            />
         </div >
     );
 }

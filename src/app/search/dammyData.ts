@@ -1,4 +1,4 @@
-import type { Restaurant } from "./SwipeClient";
+import type { Restaurant } from "./types";
 
 /**
  * true: APIを呼び出さず、このファイルのダミーデータを使用する
