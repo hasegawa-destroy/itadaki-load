@@ -9,6 +9,19 @@ export default function Home() {
   const [location, setLocation] = useState("");
   const router = useRouter();
 
+  const handleCurrentLocation = () => {
+    if (USE_DAMMY_DATA) {
+      router.push("/search");
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => router.push(`/search?lat=${coords.latitude}&lng=${coords.longitude}`),
+      () => alert("現在地を取得できませんでした。位置情報の利用を許可するか、場所を入力してください"),
+      { timeout: 10000 }
+    );
+  };
+
   const handleSearch = async () => {
     if (USE_DAMMY_DATA) {
       router.push("/search");
@@ -47,7 +60,7 @@ export default function Home() {
         <div className="panel mt-10 p-5">
           {/* 現在地から検索 */}
           <button
-            onClick={handleSearch}
+            onClick={handleCurrentLocation}
             className="btn btn-main w-full"
           >
             <IconCurrentLocation aria-hidden size={20} />

@@ -4,7 +4,7 @@ import type { Restaurant } from "./types";
  * true: APIを呼び出さず、このファイルのダミーデータを使用する
  * false: APIを呼び出す
  */
-export const USE_DAMMY_DATA: boolean = true;
+export const USE_DAMMY_DATA: boolean = false;
 
 /** 写真の代わりに表示する、単色背景+文字の画像を生成する(サイズ省略時は横長の4:3) */
 const dammyPhoto = (label: string, color: string, width = 400, height = 300) =>
