@@ -60,7 +60,7 @@ export default function SwipeClient({
     if (!restaurants.length) return <Loading />;
     if (index >= restaurants.length) {
         return (
-            <div className="h-dvh flex items-center justify-center px-6">
+            <div className="h-full flex items-center justify-center px-6">
                 <div className="panel w-full max-w-sm p-6 text-center">
                     <p className="font-bold">すべてのお店を表示しました</p>
                     <button onClick={() => setIndex(0)} className="btn btn-main mt-5 w-full">
@@ -72,20 +72,18 @@ export default function SwipeClient({
     }
 
     return (
-        <div>
-            <div className="flex justify-center items-center h-dvh relative overflow-hidden">
-                {restaurants
-                    .slice(index, index + 3)
-                    .reverse()
-                    .map((restaurant) => (
-                        <SwipeCard
-                            key={restaurant.place_id}
-                            restaurant={restaurant}
-                            isTop={restaurant === restaurants[index]}
-                            onSwipe={() => setIndex((prev) => prev + 1)}
-                        />
-                    ))}
-            </div>
-        </div >
+        <div className="flex justify-center items-center h-full relative overflow-hidden">
+            {restaurants
+                .slice(index, index + 3)
+                .reverse()
+                .map((restaurant) => (
+                    <SwipeCard
+                        key={restaurant.place_id}
+                        restaurant={restaurant}
+                        isTop={restaurant === restaurants[index]}
+                        onSwipe={() => setIndex((prev) => prev + 1)}
+                    />
+                ))}
+        </div>
     );
 }

@@ -6,6 +6,9 @@
   --color-background: #31483c;
   --color-foreground: #ffffff;
 
+  /* ヘッダーの背景(画面の背景より一段濃い緑) */
+  --color-header: #22342a;
+
   /* 背景の上に置くアイコン */
   --color-accent: #dcb872;
 

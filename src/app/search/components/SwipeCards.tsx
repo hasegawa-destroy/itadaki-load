@@ -96,7 +96,7 @@ export default function SwipeCard({ restaurant, isTop, onSwipe }: Props) {
                     transform: `translateX(${offsetX}px) rotate(${offsetX * 0.03}deg)`,
                     transition: isDragging ? "none" : `transform ${EXIT_MS}ms ease-out`,
                 }}
-                className="absolute inset-2 md:inset-auto md:w-full md:max-w-sm md:h-[90dvh] md:max-h-[760px] bg-surface rounded-2xl shadow-xl overflow-hidden select-none touch-pan-y"
+                className="absolute inset-2 md:inset-auto md:w-full md:max-w-sm md:h-[94%] md:max-h-[760px] bg-surface rounded-2xl shadow-xl overflow-hidden select-none touch-pan-y"
             >
                 {/* 写真(縦スクロール) */}
                 {photoUrls.length > 0 ? (

@@ -32,18 +32,15 @@ export default function Home() {
   };
 
   return (
-    <main className="h-dvh overflow-y-auto flex px-6 py-8">
+    <main className="h-full overflow-y-auto flex px-6 py-8">
       <div className="m-auto w-full max-w-sm">
 
         {/* タイトル */}
         <div className="text-center">
           <IconBowlChopsticks aria-hidden size={64} stroke={1.25} className="mx-auto text-accent" />
-          <h1 className="mt-4 text-[clamp(1.75rem,9vw,2.25rem)] leading-tight font-bold tracking-wider">
-            イタダキロード
-          </h1>
-          <p className="mt-2 text-foreground/80">
+          <h1 className="mt-4 text-[clamp(1.25rem,6.5vw,1.75rem)] leading-tight font-bold">
             食べたいご飯とマッチング
-          </p>
+          </h1>
         </div>
 
         {/* 検索UI */}
